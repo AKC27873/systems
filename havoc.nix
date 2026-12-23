@@ -1,0 +1,234 @@
+# Edit this configuration file to define what should be installed on
+# your system.  Help is available in the configuration.nix(5) man page
+# and in the NixOS manual (accessible by running 'nixos-help').
+
+{ config, pkgs, ... }:
+let
+  pkgsUnstable = import <nixpkgs-unstable> {
+    config = {
+      allowUnfree = true;
+      permittedInsecurePackages = [
+        "openssl-1.1.1w"
+      ];
+    };
+  };
+in
+{
+  imports =
+    [ # Include the results of the hardware scan.
+      ./hardware-configuration.nix
+    ];
+   nixpkgs.config.permittedInsecurePackages = [
+  "openssl-1.1.1w"
+    ];
+    hardware.bluetooth.enable = true;
+    hardware.bluetooth.powerOnBoot = true;
+  environment.shells = with pkgs; [fish];
+  users.defaultUserShell = pkgs.fish;
+
+  # Bootloader.
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+
+  networking.hostName = "havoc"; # Define your hostname.
+  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
+
+  # Configure network proxy if necessary
+  # networking.proxy.default = "http://user:password@proxy:port/";
+  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
+
+  # Enable networking
+  networking.networkmanager.enable = true;
+  programs.virt-manager.enable = true;
+  virtualisation.libvirtd.enable = true;
+  virtualisation.spiceUSBRedirection.enable = true;
+  # Set your time zone.
+  time.timeZone = "America/New_York";
+
+  # Select internationalisation properties.
+  i18n.defaultLocale = "en_US.UTF-8";
+
+  i18n.extraLocaleSettings = {
+    LC_ADDRESS = "en_US.UTF-8";
+    LC_IDENTIFICATION = "en_US.UTF-8";
+    LC_MEASUREMENT = "en_US.UTF-8";
+    LC_MONETARY = "en_US.UTF-8";
+    LC_NAME = "en_US.UTF-8";
+    LC_NUMERIC = "en_US.UTF-8";
+    LC_PAPER = "en_US.UTF-8";
+    LC_TELEPHONE = "en_US.UTF-8";
+    LC_TIME = "en_US.UTF-8";
+  };
+
+  # Enable the X11 windowing system.
+  services.xserver.enable = true;
+  # # Enable the XFCE Desktop Environment.
+  services.xserver.displayManager.lightdm.enable = true;
+  services.xserver.desktopManager.xfce.enable = true;
+
+  # Configure keymap in X11
+  services.xserver.xkb = {
+    layout = "us";
+    variant = "";
+  };
+
+  # Enable sound with pipewire.
+  services.pulseaudio.enable = false;
+  security.rtkit.enable = true;
+
+    services.pipewire = {
+        enable = true;
+
+        alsa.enable = true;
+        alsa.support32Bit = true;
+
+        pulse.enable = true;
+
+        # JACK applications can use the pw-jack wrapper.
+        # No need to enable the deprecated JACK option.
+    };
+
+  programs.nix-ld.enable = true;
+
+  # Enable touchpad support (enabled default in most desktopManager).
+  # services.xserver.libinput.enable = true;
+ fonts.packages = with pkgs; [
+	  nerd-fonts.jetbrains-mono 
+  ];
+
+
+  # Define a user account. Don't forget to set a password with 'passwd'.
+  users.users.akc27 = {
+    isNormalUser = true;
+    description = "akc27";
+    extraGroups = [ "networkmanager" "wheel" "libvirtd" "kvm" "docker" ];
+    packages = with pkgs; [
+     thunderbird
+     fish
+    ];
+  };
+
+  nix.settings.trusted-users = [ "root" "@wheel" ];
+
+  programs.neovim = {
+    enable = true;
+    defaultEditor = true;
+    viAlias = true;
+    vimAlias = true;
+  };
+
+
+  #  Install firefox.
+  programs.firefox.enable = true;
+  # Allow unfree packages
+  nixpkgs.config.allowUnfree = true;
+  # List packages installed in system profile. To search, run:
+  # nix search wget
+
+  environment.systemPackages = with pkgs; [
+   pkgsUnstable.ghostty
+   pkgsUnstable.gh
+   pkgsUnstable.devenv
+   pkgsUnstable.bun
+   pkgsUnstable.nodejs
+   pkgsUnstable.python3
+   pkgsUnstable.rustup
+   pkgsUnstable.go
+   pkgsUnstable.gcc
+   pkgs.bluez
+   pkgs.blueman
+   pkgsUnstable.tree-sitter
+   pkgs.wget
+   pkgsUnstable.tmux
+   pkgsUnstable.busybox
+   pkgsUnstable.toybox
+   pkgsUnstable.inetutils
+   pkgs.openvpn
+   pkgsUnstable.jq
+   pkgs.gnumake
+   pkgs.ripgrep
+   pkgs.fd
+   pkgsUnstable.binutils
+   pkgs.glibc.dev
+   pkgs.eza
+   pkgs.flameshot
+   pkgs.xclip
+   pkgs.brightnessctl
+   pkgs.libreoffice
+   pkgs.unzip
+   pkgs.p7zip
+   pkgs.bat
+   pkgs.bat-extras.core
+   pkgs.git
+   pkgs.curl
+   pkgs.discord
+   pkgs.spotify
+   pkgs.virtio-win
+   pkgs.qemu
+   pkgs.OVMF
+   pkgsUnstable.lld
+   pkgs.starship
+
+   # Themes and fonts
+   pkgs.everforest-gtk-theme
+   pkgs.everforest-cursors
+   pkgs.whitesur-icon-theme
+   pkgs.xfce4-panel
+   pkgs.xfce4-whiskermenu-plugin
+   pkgs.xfce4-pulseaudio-plugin
+   pkgs.xfce4-battery-plugin
+   pkgs.xfce4-notifyd
+   pkgs.xfce4-screenshooter
+   pkgs.xfce4-taskmanager
+   pkgs.thunar
+   pkgs.xfconf
+  ];
+
+
+  # Some programs need SUID wrappers, can be configured further or are
+  # started in user sessions.
+  # programs.mtr.enable = true;
+  # programs.gnupg.agent = {
+  #   enable = true;
+  #   enableSSHSupport = true;
+  # };
+
+  # List services that you want to enable:
+  services.flatpak.enable = true;
+  xdg.portal.enable = true;
+  xdg.portal.extraPortals = [pkgs.xdg-desktop-portal-gtk];
+  services.tailscale.enable = true;
+  virtualisation.docker.enable = true;
+  programs.fish.enable = true;
+
+virtualisation.libvirtd = {
+  enable = true;
+  qemu = {
+    package = pkgs.qemu_kvm;
+    runAsRoot = true;
+    swtpm.enable = true;
+    };
+  };
+  # enabling Virt manager 
+  programs.virt-manager.enable = true;
+  # Enable the OpenSSH daemon.
+  services.openssh.enable = true;
+
+  # Open ports in the firewall.
+  # networking.firewall.allowedTCPPorts = [ ... ];
+  # networking.firewall.allowedUDPPorts = [ ... ];
+  # Or disable the firewall altogether.
+  # networking.firewall.enable = false;
+
+  # This value determines the NixOS release from which the default
+  # settings for stateful data, like file locations and database versions
+  # on your system were taken. It's perfectly fine and recommended to leave
+  # this value at the release version of the first install of this system.
+  # Before changing this value read the documentation for this option
+  # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
+  system.stateVersion = "25.05"; # Did you read the comment?
+
+}
+
+
+
