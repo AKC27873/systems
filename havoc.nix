@@ -23,8 +23,8 @@ in
     ];
     hardware.bluetooth.enable = true;
     hardware.bluetooth.powerOnBoot = true;
-  environment.shells = with pkgs; [fish];
-  users.defaultUserShell = pkgs.fish;
+  environment.shells = with pkgs; [zsh];
+  users.defaultUserShell = pkgs.zsh;
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
@@ -104,7 +104,7 @@ in
     extraGroups = [ "networkmanager" "wheel" "libvirtd" "kvm" "docker" ];
     packages = with pkgs; [
      thunderbird
-     fish
+     zsh
     ];
   };
 
@@ -117,6 +117,28 @@ in
     vimAlias = true;
   };
 
+  programs.zsh = {
+	  enable = true;
+	  enableCompletion = true;
+
+	  autosuggestions.enable = true;
+	  syntaxHighlighting.enable = true;
+
+	  histSize = 50000;
+	  histFile = "$HOME/.zsh_history";
+
+	  setOptions = [
+		  "AUTO_CD"
+			  "AUTO_PUSHD"
+			  "PUSHD_IGNORE_DUPS"
+			  "HIST_IGNORE_DUPS"
+			  "HIST_IGNORE_SPACE"
+			  "HIST_REDUCE_BLANKS"
+			  "SHARE_HISTORY"
+			  "INTERACTIVE_COMMENTS"
+			  "EXTENDED_GLOB"
+	  ];
+  };
 
   #  Install firefox.
   programs.firefox.enable = true;
@@ -143,6 +165,7 @@ in
    pkgsUnstable.busybox
    pkgsUnstable.toybox
    pkgsUnstable.inetutils
+   pkgs.carpace
    pkgs.openvpn
    pkgsUnstable.jq
    pkgs.gnumake
@@ -199,7 +222,6 @@ in
   xdg.portal.extraPortals = [pkgs.xdg-desktop-portal-gtk];
   services.tailscale.enable = true;
   virtualisation.docker.enable = true;
-  programs.fish.enable = true;
 
 virtualisation.libvirtd = {
   enable = true;

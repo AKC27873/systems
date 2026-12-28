@@ -21,19 +21,10 @@ in
    nixpkgs.config.permittedInsecurePackages = [
   "openssl-1.1.1w"
     ];
-   hardware.enableRedistributableFirmware = true;
-
-   hardware.bluetooth = {
-	   enable = true;
-	   powerOnBoot = true;
-	   settings = {
-		   General = {
-			   Experimental = true;
-		   };
-	   };
-   };
-  environment.shells = with pkgs; [fish];
-  users.defaultUserShell = pkgs.fish;
+    hardware.bluetooth.enable = true;
+    hardware.bluetooth.powerOnBoot = true;
+  environment.shells = with pkgs; [zsh];
+  users.defaultUserShell = pkgs.zsh;
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
@@ -48,6 +39,8 @@ in
 
   # Enable networking
   networking.networkmanager.enable = true;
+  programs.virt-manager.enable = true;
+  virtualisation.libvirtd.enable = true;
   virtualisation.spiceUSBRedirection.enable = true;
   # Set your time zone.
   time.timeZone = "America/New_York";
@@ -72,6 +65,7 @@ in
   # # Enable the XFCE Desktop Environment.
   services.xserver.displayManager.lightdm.enable = true;
   services.xserver.desktopManager.xfce.enable = true;
+
   # Configure keymap in X11
   services.xserver.xkb = {
     layout = "us";
@@ -110,7 +104,7 @@ in
     extraGroups = [ "networkmanager" "wheel" "libvirtd" "kvm" "docker" ];
     packages = with pkgs; [
      thunderbird
-     fish
+     zsh
     ];
   };
 
@@ -123,6 +117,28 @@ in
     vimAlias = true;
   };
 
+  programs.zsh = {
+	  enable = true;
+	  enableCompletion = true;
+
+	  autosuggestions.enable = true;
+	  syntaxHighlighting.enable = true;
+
+	  histSize = 50000;
+	  histFile = "$HOME/.zsh_history";
+
+	  setOptions = [
+		  "AUTO_CD"
+			  "AUTO_PUSHD"
+			  "PUSHD_IGNORE_DUPS"
+			  "HIST_IGNORE_DUPS"
+			  "HIST_IGNORE_SPACE"
+			  "HIST_REDUCE_BLANKS"
+			  "SHARE_HISTORY"
+			  "INTERACTIVE_COMMENTS"
+			  "EXTENDED_GLOB"
+	  ];
+  };
 
   #  Install firefox.
   programs.firefox.enable = true;
@@ -149,6 +165,7 @@ in
    pkgsUnstable.busybox
    pkgsUnstable.toybox
    pkgsUnstable.inetutils
+   pkgs.carpace
    pkgs.openvpn
    pkgsUnstable.jq
    pkgs.gnumake
@@ -205,7 +222,6 @@ in
   xdg.portal.extraPortals = [pkgs.xdg-desktop-portal-gtk];
   services.tailscale.enable = true;
   virtualisation.docker.enable = true;
-  programs.fish.enable = true;
 
 virtualisation.libvirtd = {
   enable = true;
@@ -235,3 +251,6 @@ virtualisation.libvirtd = {
   system.stateVersion = "25.05"; # Did you read the comment?
 
 }
+
+
+
