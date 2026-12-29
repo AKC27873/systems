@@ -2,6 +2,14 @@
 
 eval "$(starship init zsh)"
 
+autoload -Uz compinit
+compinit
+
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+zstyle ':completion:*' group-name ''
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+zstyle ':completion:*' verbose yes
 # ── Environment ─────────────────────────────────
 
 export EDITOR="nvim"
@@ -25,17 +33,6 @@ setopt HIST_REDUCE_BLANKS
 setopt HIST_IGNORE_SPACE
 setopt INC_APPEND_HISTORY
 setopt EXTENDED_HISTORY
-
-# ── Completion ──────────────────────────────────
-
-autoload -Uz compinit
-compinit
-
-zstyle ':completion:*' menu select
-zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
-zstyle ':completion:*' group-name ''
-zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
-zstyle ':completion:*' verbose yes
 
 # ── Navigation ──────────────────────────────────
 
@@ -95,6 +92,15 @@ alias gl='git log --oneline --graph --decorate -15'
 alias gd='git diff'
 alias gco='git checkout'
 alias gb='git branch'
+
+# Rust
+export CARGO_HOME="$HOME/.cargo"
+
+# Go workspace
+export GOPATH="/opt/golang"
+
+# Development PATH
+export PATH="$CARGO_HOME/bin:$GOPATH/bin:$PATH"
 
 # ── Useful functions ────────────────────────────
 
@@ -156,10 +162,9 @@ git_prompt_info() {
 # Bat theme
 export BAT_THEME="ansi"
 
-# Carapace completions
+# # Carapace completions
 export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense'
 
-source <(carapace _carapace zsh)
 
 # Syntax Highligting
 ZSH_HIGHLIGHT_STYLES[command]='fg=#a7c080'
