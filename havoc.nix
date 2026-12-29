@@ -148,7 +148,8 @@ in
   # nix search wget
 
   environment.systemPackages = with pkgs; [
-   pkgsUnstable.ghostty
+   pkgsUnstable.alacritty
+   pkgsUnstable.alacritty-theme
    pkgsUnstable.gh
    pkgsUnstable.devenv
    pkgsUnstable.bun
@@ -165,7 +166,7 @@ in
    pkgsUnstable.busybox
    pkgsUnstable.toybox
    pkgsUnstable.inetutils
-   pkgs.carpace
+   pkgs.carapace
    pkgs.openvpn
    pkgsUnstable.jq
    pkgs.gnumake

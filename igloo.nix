@@ -165,7 +165,7 @@ in
    pkgsUnstable.busybox
    pkgsUnstable.toybox
    pkgsUnstable.inetutils
-   pkgs.carpace
+   pkgs.carapace
    pkgs.openvpn
    pkgsUnstable.jq
    pkgs.gnumake
