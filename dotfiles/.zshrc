@@ -163,15 +163,15 @@ source <(carapace _carapace zsh)
 
 # Syntax Highligting
 ZSH_HIGHLIGHT_STYLES[command]='fg=#a7c080'
-ZSH_HIGHLIGHT_STYLES[builtin]='fg=#7fbbb3'
-ZSH_HIGHLIGHT_STYLES[alias]='fg=#7fbbb3'
+ZSH_HIGHLIGHT_STYLES[builtin]='fg=#a7c080'
+ZSH_HIGHLIGHT_STYLES[alias]='fg=#a7c080'
 ZSH_HIGHLIGHT_STYLES[function]='fg=#a7c080'
 
 # Arguments
+ZSH_HIGHLIGHT_STYLES[path]='fg=#d3c6aa'
 ZSH_HIGHLIGHT_STYLES[default]='fg=#d3c6aa'
 ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=#e67e80,bold'
 ZSH_HIGHLIGHT_STYLES[reserved-word]='fg=#d699b6'
-ZSH_HIGHLIGHT_STYLES[path]='fg=#83c092,underline'
 
 # Flags - yellow
 ZSH_HIGHLIGHT_STYLES[single-hyphen-option]='fg=#dbbc7f'
