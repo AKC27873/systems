@@ -152,8 +152,36 @@ git_prompt_info() {
 
     echo " %F{#475258}on%f %F{#d699b6} ${branch}%f"
 }
+
+# Bat theme
+export BAT_THEME="ansi"
+
 # Carapace completions
 export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense'
 
 source <(carapace _carapace zsh)
 
+# Syntax Highligting
+ZSH_HIGHLIGHT_STYLES[command]='fg=#a7c080'
+ZSH_HIGHLIGHT_STYLES[builtin]='fg=#7fbbb3'
+ZSH_HIGHLIGHT_STYLES[alias]='fg=#7fbbb3'
+ZSH_HIGHLIGHT_STYLES[function]='fg=#a7c080'
+
+# Arguments
+ZSH_HIGHLIGHT_STYLES[default]='fg=#d3c6aa'
+ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=#e67e80,bold'
+ZSH_HIGHLIGHT_STYLES[reserved-word]='fg=#d699b6'
+ZSH_HIGHLIGHT_STYLES[path]='fg=#83c092,underline'
+
+# Flags - yellow
+ZSH_HIGHLIGHT_STYLES[single-hyphen-option]='fg=#dbbc7f'
+ZSH_HIGHLIGHT_STYLES[double-hyphen-option]='fg=#dbbc7f'
+
+# Strings
+ZSH_HIGHLIGHT_STYLES[single-quoted-argument]='fg=#a7c080'
+ZSH_HIGHLIGHT_STYLES[double-quoted-argument]='fg=#a7c080'
+ZSH_HIGHLIGHT_STYLES[dollar-quoted-argument]='fg=#a7c080'
+
+# Operators
+ZSH_HIGHLIGHT_STYLES[commandseparator]='fg=#d699b6'
+ZSH_HIGHLIGHT_STYLES[redirection]='fg=#7fbbb3'
