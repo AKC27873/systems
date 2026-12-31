@@ -23,8 +23,8 @@ in
     ];
     hardware.bluetooth.enable = true;
     hardware.bluetooth.powerOnBoot = true;
-  environment.shells = with pkgs; [zsh];
-  users.defaultUserShell = pkgs.zsh;
+  environment.shells = with pkgs; [fish];
+  users.defaultUserShell = pkgs.fish;
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
@@ -104,7 +104,7 @@ in
     extraGroups = [ "networkmanager" "wheel" "libvirtd" "kvm" "docker" ];
     packages = with pkgs; [
      thunderbird
-     zsh
+     fish
     ];
   };
 
@@ -117,27 +117,19 @@ in
     vimAlias = true;
   };
 
-  programs.zsh = {
+  programs.fish = {
 	  enable = true;
-	  enableCompletion = true;
 
-	  autosuggestions.enable = true;
-	  syntaxHighlighting.enable = true;
+	  interactiveShellInit = ''
+# Disable greeting
+		  set -g fish_greeting
 
-	  histSize = 50000;
-	  histFile = "$HOME/.zsh_history";
+# Increase history limit
+		  set -U fish_history_max 50000
 
-	  setOptions = [
-		  "AUTO_CD"
-			  "AUTO_PUSHD"
-			  "PUSHD_IGNORE_DUPS"
-			  "HIST_IGNORE_DUPS"
-			  "HIST_IGNORE_SPACE"
-			  "HIST_REDUCE_BLANKS"
-			  "SHARE_HISTORY"
-			  "INTERACTIVE_COMMENTS"
-			  "EXTENDED_GLOB"
-	  ];
+# Enable useful directory behavior
+		  set -g fish_autosuggestion_enabled 1
+		  '';
   };
 
   #  Install firefox.

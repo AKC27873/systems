@@ -13,9 +13,10 @@ if status is-interactive
     # Better man pages
     alias man batman
 
-    # Go environment
+    # Go and rust environment paths
     set -gx GOPATH /opt/golang
-    fish_add_path $GOPATH/bin
+    fish_add_path -U /opt/golang
+    fish_add_path -U ~/.cargo
 
     # ==========================================
     # Everforest Dark Hard - Syntax Highlighting
